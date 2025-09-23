@@ -1,65 +1,70 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* @import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities"; */
 
+@import "tailwindcss";
 
-@font-face {
-    font-family: "Modern Negra";
-    src: url("/fonts/Modern Negra Demo.ttf") format("truetype");
+/* ✅ Base styles + custom fonts & variables */
+@layer base {
+    @font-face {
+        font-family: "Modern Negra";
+        src: url("./fonts/Modern Negra Demo.ttf") format("truetype");
+    }
+
+    :root {
+        --color-yellow: #e7d393;
+        --color-white-100: #efefef;
+        --font-sans: "Mona Sans", sans-serif;
+        --font-modern-negra: "Modern Negra", sans-serif;
+        --font-serif: "DM Serif Text", serif;
+    }
+
+    html,
+    body {
+        width: 100%;
+        background-color: black;
+        color: white;
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+    }
 }
 
-@theme {
-    --color-yellow: #e7d393;
-    --color-white-100: #efefef;
-    --font-sans: "Mona Sans", sans-serif;
-    --font-modern-negra: "Modern Negra", sans-serif;
-    --font-serif: "DM Serif Text", serif;
+/* ✅ Custom utility classes */
+@layer utilities {
+    .flex-center {
+        @apply flex justify-center items-center;
+    }
+
+    .col-center {
+        @apply flex flex-col justify-center items-center;
+    }
+
+    .abs-center {
+        @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+    }
+
+    .text-gradient {
+        background: linear-gradient(to bottom, #ffffff, #898989);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .radial-gradient {
+        background: radial-gradient(circle at center, #434343 0%, #000 50%, transparent 100%);
+    }
+
+    .masked-img {
+        mask-image: url("/images/mask-img.png");
+        mask-repeat: no-repeat;
+        mask-position: center;
+        mask-size: 50%;
+    }
 }
 
-html,
-body {
-    width: 100%;
-    background-color: black;
-    color: white;
-    scroll-behavior: smooth;
-    overflow-x: hidden;
-}
-
-@utility flex-center {
-    @apply flex justify-center items-center;
-}
-
-@utility col-center {
-    @apply flex flex-col justify-center items-center;
-}
-
-@utility abs-center {
-    @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
-}
-
-@utility text-gradient {
-    background: linear-gradient(to bottom, #ffffff, #898989);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-@utility radial-gradient {
-    background: radial-gradient(circle at center,
-            #434343 0%,
-            #000 50%,
-            transparent 100%);
-}
-
-@utility masked-img {
-    mask-image: url("/images/mask-img.png");
-    mask-repeat: no-repeat;
-    mask-position: center;
-    mask-size: 50%;
-}
-
+/* ✅ Components */
 @layer components {
     main {
         @apply w-full overflow-x-hidden;
@@ -290,7 +295,7 @@ body {
             @apply grid md:grid-cols-4 grid-cols-2 md:gap-20 gap-10 sm:mb-32 mb-20 relative z-10 md:max-w-6xl md:mx-auto;
 
             button {
-                @apply md:text-3xl text-xl pb-2 cursor-pointer hover:text-yellow hover:border-yellow border-b-1 transition-colors font-modern-negra;
+                @apply md:text-3xl text-xl pb-2 cursor-pointer hover:text-yellow hover:border-yellow border-b transition-colors font-modern-negra;
             }
         }
 
